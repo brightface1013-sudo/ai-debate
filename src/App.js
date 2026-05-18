@@ -163,18 +163,18 @@ export default function App() {
           <div style={c.section}>
             <div style={c.sectionTitle}>API 키</div>
             {[
-              { k:"claude", label:"Claude",  ph:"sk-ant-…" },
-              { k:"openai", label:"GPT-4",   ph:"sk-…" },
-              { k:"gemini", label:"Gemini",  ph:"AIza…" },
-            ].map(({ k, label, ph }) => (
+              { k:"claude", aiKey:"claude", ai:"claude", label:"Claude", ph:"sk-ant-" },
+              { k:"openai", ai:"gpt",    label:"GPT-4",   ph:"sk-…" },
+              { k:"gemini", ai:"gemini", label:"Gemini",  ph:"AIza…" },
+            ].map(({ k, ai, label, ph }) => (
               <div key={k} style={c.keyRow}>
-                <div style={{ ...c.dot, background: AI[k].color }} />
+                <div style={{ ...c.dot, background: AI[ai].color }} />
                 <input
                   type="password"
                   placeholder={`${label}`}
                   value={keys[k]}
                   onChange={e => setKeys({ ...keys, [k]: e.target.value })}
-                  style={{ ...c.keyInput, borderColor: keys[k] ? AI[k].border : "rgba(255,255,255,0.08)" }}
+                  style={{ ...c.keyInput, borderColor: keys[k] ? AI[ai].border : "rgba(255,255,255,0.08)" }}
                 />
               </div>
             ))}
